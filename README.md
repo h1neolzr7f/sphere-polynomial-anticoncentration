@@ -1,14 +1,28 @@
 # An Elementary, Formally Verified Anti-Concentration Inequality for Polynomials on the Unit Sphere
 
+[![Lean 4 Kernel CI](https://github.com/h1neolzr7f/sphere-polynomial-anticoncentration/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/h1neolzr7f/sphere-polynomial-anticoncentration/actions/workflows/lean-verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24770660.svg)](https://doi.org/10.5281/zenodo.24770660)
 [![License: CC BY 4.0 / MIT](https://img.shields.io/badge/License-CC%20BY%204.0%20%2F%20MIT-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blueviolet.svg)](lean/lean-toolchain)
-[![Kernel Hygiene](https://img.shields.io/badge/Sorry%20%2F%20Axioms-Zero%20%2F%20Standard-brightgreen.svg)](reports/verification_report.json)
 
 **Authors:** `litangking` ([ORCID 0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X), corresponding: `dinglitangking@gmail.com`), `yv bian` ([ORCID 0009-0002-6149-1264](https://orcid.org/0009-0002-6149-1264)), `hanhai bei` ([ORCID 0009-0002-3372-995X](https://orcid.org/0009-0002-3372-995X)), `freeman` ([ORCID 0009-0004-0913-7297](https://orcid.org/0009-0004-0913-7297)), `12gg` ([ORCID 0009-0001-2046-7703](https://orcid.org/0009-0001-2046-7703)), `YAN SANG` ([ORCID 0009-0001-8935-8572](https://orcid.org/0009-0001-8935-8572)), `JKLORI` ([ORCID 0009-0003-8860-3972](https://orcid.org/0009-0003-8860-3972))  
-**Affiliation:** 理塘学术俱乐部  
-**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)  
+**Affiliation:** Litang Academic Club (理塘学术俱乐部)  
+**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)   · **Statement Audit:** [`DEVIATIONS.md`](DEVIATIONS.md)  
 **Problem Reference:** [MathOverflow Question 467022](https://mathoverflow.net/questions/467022) (posed by Sudharsan Rajendiran; formalized in Lean 4 as `OMA.S_mo_467022.main` in `lefttosolve2/open-math-agents`, proof PR #185706)
+
+## Formal Statement (Third-Party Frozen)
+
+From [`lean/OMAStatements/S_mo_467022.lean`](lean/OMAStatements/S_mo_467022.lean) (third-party frozen statement by `Sudharsan Rajendiran`; see [`DEVIATIONS.md`](DEVIATIONS.md)):
+
+```lean
+theorem main :
+    ∀ n d : ℕ, 2 ≤ n → ∃ c : ℝ, 0 < c ∧ ∃ c' : ℝ,
+      ∀ P : MvPolynomial (Fin n) ℝ, P.totalDegree = d →
+        variance (evalS P) (unifSphere n) = 1 →
+        ∀ ε : ℝ, 0 ≤ ε →
+          ((unifSphere n) {x | |evalS P x| ≤ ε}).toReal ≤ c' * ε ^ c := by
+  sorry
+```
 
 ## Main Result
 
@@ -33,8 +47,6 @@ $$c'(n,d) = \max\!\left(1,\, \frac{2^n + 2^{n-1} \cdot 60(2d+1)(4d+1)}{\omega_n}
 # 1. Run independent stdlib-only Python verifier (hygiene + exact integrals + zonal harmonics + seeded MC, ~1.6s)
 python3 scripts/01_verify_independent.py lean/mo-467022.lean reports/verification_report.json
 
-# 2. Run automated Claim-Evidence, Lean-Traceability, and Zenodo 100-point Readiness Audit
-python3 scripts/03_review_harness.py .
 
 # 3. Recompile paper/main.pdf from LaTeX source (requires tectonic)
 python3 scripts/04_build_paper.py paper/main.tex
@@ -48,6 +60,12 @@ lake exe cache get
 lake build OMAStatements.S_mo_467022
 lake env lean mo-467022.lean
 ```
+
+## Scope & Methodology Disclosure
+
+- **Catalog Tier**: `formalization` (Substantial Formalization)
+- **Statement Fidelity**: Exact match to MathOverflow #467022 with explicit dimension-free exponent c = 1/(10 max(d,1)).
+- **AI Assistance & Trust Boundary**: Open-access Zenodo preprint (not yet peer-reviewed by a traditional journal). Proof exploration, Lean 4 formalization, and manuscript drafting involved AI-assisted workflows under human curation; mathematical correctness rests solely on the Lean 4.33.1 kernel check against the frozen third-party statement (`OMA.S_mo_467022.main`) running publicly in [`.github/workflows/lean-verify.yml`](.github/workflows/lean-verify.yml) and the independent Python replay script. See [`DEVIATIONS.md`](DEVIATIONS.md).
 
 ## Repository Layout
 
