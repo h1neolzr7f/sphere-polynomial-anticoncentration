@@ -1,5 +1,6 @@
 # An Elementary, Formally Verified Anti-Concentration Inequality for Polynomials on the Unit Sphere
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24770660.svg)](https://doi.org/10.5281/zenodo.24770660)
 [![License: CC BY 4.0 / MIT](https://img.shields.io/badge/License-CC%20BY%204.0%20%2F%20MIT-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blueviolet.svg)](lean/lean-toolchain)
 [![Kernel Hygiene](https://img.shields.io/badge/Sorry%20%2F%20Axioms-Zero%20%2F%20Standard-brightgreen.svg)](reports/verification_report.json)
