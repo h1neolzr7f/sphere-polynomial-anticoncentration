@@ -48,7 +48,7 @@ $$c'(n,d) = \max\!\left(1,\, \frac{2^n + 2^{n-1} \cdot 60(2d+1)(4d+1)}{\omega_n}
 python3 scripts/01_verify_independent.py lean/mo-467022.lean reports/verification_report.json
 
 
-# 3. Recompile paper/main.pdf from LaTeX source (requires tectonic)
+# 2. Recompile paper/main.pdf from LaTeX source (requires tectonic)
 python3 scripts/04_build_paper.py paper/main.tex
 ```
 
